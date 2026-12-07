@@ -14,7 +14,7 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Home from "./pages/Home";
-import MovieDetails from "./pages/MovieDetail";
+import MovieDetails from "./pages/MovieDetails";
 import Watch from "./pages/Watch";
 import Admin from "./pages/admin";
 
