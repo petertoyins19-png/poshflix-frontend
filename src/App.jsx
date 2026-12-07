@@ -14,9 +14,9 @@ import Landing from "./pages/Landing";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import Home from "./pages/Home";
-import MovieDetails from "./pages/movieDetails";
+import MovieDetails from "./pages/MovieDetail";
 import Watch from "./pages/Watch";
-import Admin from "./pages/Admin";
+import Admin from "./pages/admin";
 
 const ADMIN_EMAIL = "petertoyins19@gmail.com";
 
@@ -34,7 +34,11 @@ function AdminProtectedRoute() {
   }, []);
 
   if (checking) {
-    return <p style={{ color: "white", textAlign: "center" }}>Checking access...</p>;
+    return (
+      <p style={{ color: "white", textAlign: "center" }}>
+        Checking access...
+      </p>
+    );
   }
 
   if (!user) {
