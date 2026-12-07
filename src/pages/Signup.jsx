@@ -46,10 +46,8 @@ function Signup() {
         displayName: fullName.trim(),
       });
 
-      // Sign out after creating the account.
       await signOut(auth);
 
-      // Take the user to the login page.
       navigate("/login", { replace: true });
 
     } catch (error) {

@@ -6,6 +6,8 @@ import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../firebase";
 import "../styles/auth.css";
 
+const ADMIN_EMAIL = "petertoyins19@gmail.com";
+
 function Login() {
   const navigate = useNavigate();
 
@@ -26,13 +28,19 @@ function Login() {
     try {
       setLoading(true);
 
-      await signInWithEmailAndPassword(
+      const userCredential = await signInWithEmailAndPassword(
         auth,
         email.trim().toLowerCase(),
         password
       );
 
-      navigate("/movies", { replace: true });
+      const loggedInEmail = userCredential.user.email?.toLowerCase();
+
+      if (loggedInEmail === ADMIN_EMAIL) {
+        navigate("/admin", { replace: true });
+      } else {
+        navigate("/movies", { replace: true });
+      }
 
     } catch (error) {
       console.error("Login error:", error);
