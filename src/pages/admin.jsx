@@ -6,7 +6,7 @@ import { signOut } from "firebase/auth";
 import { auth } from "../firebase";
 import "../styles/admin.css";
 
-const API_URL = "http://localhost:5005/api/v1/movies";
+const API_URL = "https://poshnode.onrender.com/api/v1/movies";
 
 const emptyForm = {
   title: "",
@@ -28,7 +28,6 @@ function Admin() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
-  // Get Firebase token for secure admin requests
   async function getAuthHeaders(json = false) {
     const user = auth.currentUser;
 
@@ -49,7 +48,6 @@ function Admin() {
     return headers;
   }
 
-  // Load movies from MongoDB
   async function loadMovies() {
     try {
       setLoading(true);
@@ -89,7 +87,8 @@ function Admin() {
     }
 
     if (
-      auth.currentUser.email !== "petertoyins19@gmail.com"
+      auth.currentUser.email?.toLowerCase() !==
+      "petertoyins19@gmail.com"
     ) {
       navigate("/movies", { replace: true });
       return;
@@ -107,7 +106,6 @@ function Admin() {
     }));
   }
 
-  // Add or update movie in MongoDB
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -187,7 +185,6 @@ function Admin() {
     setForm(emptyForm);
   }
 
-  // Delete movie from MongoDB
   async function handleDelete(movie) {
     const confirmed = window.confirm(
       `Are you sure you want to delete "${movie.title}"?`
